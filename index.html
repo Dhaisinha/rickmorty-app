@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rick and Morty Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="splash" class="screen splash-screen">
+    <div class="splash-content">
+      <img id="rm-logo" src="https://i.pinimg.com/736x/a7/a3/4f/a7a34ff84bc7c89e2d6ddd71bd3085c4.jpg" alt="Rick and Morty Logo">
+      <button id="play-btn" class="play-btn">PLAY</button>
+    </div>
+  </section>
+
+  <section id="app" class="screen app-screen hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <img src="https://i.pinimg.com/736x/a7/a3/4f/a7a34ff84bc7c89e2d6ddd71bd3085c4.jpg" alt="Logo">
+        <h1>Rick & Morty Explorer</h1>
+      </div>
+      <div class="search-wrap">
+        <input id="search-input" type="text" placeholder="Buscar personagem...">
+        <ul id="suggestions" class="suggestions"></ul>
+      </div>
+    </header>
+
+    <main>
+      <div id="characters" class="cards-container"></div>
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+.screen { min-height: 100vh; display:flex; align-items:center; justify-content:center; background: black; color: #fff; }
+
+.splash-screen .splash-content { text-align: center; }
+#rm-logo { width: min(60vw, 420px); display:block; margin: 0 auto 24px; background: transparent; }
+
+.play-btn {
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 12px 36px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: #0f3b16;
+  color: #caffc2;
+  font-size: 18px;
+  transition: background 220ms ease, transform 150ms ease;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.6), inset 0 -6px 0 rgba(0,0,0,0.15);
+}
+.play-btn:hover { background: #5bff74; transform: translateY(-3px); color: #04200a; }
+.play-btn:active { transform: translateY(0); }
+
+.hidden { display: none; }
+.app-screen { flex-direction: column; align-items: stretch; padding: 18px; gap: 14px; }
+
+.app-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25));
+}
+.header-left { display:flex; align-items:center; gap: 12px; }
+.header-left img { width:52px; height:52px; object-fit:contain; }
+.search-wrap { position: relative; max-width: 520px; width: 100%; }
+#search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+  outline: none;
+  font-size: 15px;
+}
+#search-input:focus { border-color: rgba(91,255,116,0.9); box-shadow: 0 4px 16px rgba(91,255,116,0.06); }
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: rgba(10,10,10,0.96);
+  border-radius: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid rgba(255,255,255,0.04);
+  z-index: 50;
+  list-style: none;
+  padding: 6px;
+}
+.suggestions li {
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  color: #dfe;
+  font-size: 14px;
+}
+.suggestions li:hover { background: rgba(91,255,116,0.06); color: #bfffbf; }
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap: 16px;
+  padding: 14px;
+  width: 100%;
+}
+
+.card {
+  perspective: 1200px;
+  width: 100%;
+  height: 340px;
+  position: relative;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 700ms cubic-bezier(.2,.9,.3,1);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+}
+.card.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  display:flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.card-front {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.card-back {
+  transform: rotateY(180deg);
+  background: #0d0d0d;
+  padding: 14px;
+  display:flex;
+  flex-direction: column;
+  justify-content:center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.char-image {
+  width: 100%;
+  height: 60%;
+  object-fit: cover;
+  display:block;
+}
+.char-info {
+  padding: 10px 12px;
+  gap: 8px;
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+.char-name {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .2px;
+}
+.char-meta {
+  font-size: 13px;
+  opacity: 0.85;
+  display:flex;
+  gap: 8px;
+  align-items:center;
+}
+.status-pill {
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #041204;
+  display:inline-block;
+}
+.status-alive { background: #a6ffad; }
+.status-dead { background: #ff9b9b; color: #2a0000; }
+.status-unknown { background: #cccccc; color: #111; }
+
+/* Responsividade */
+@media (max-width: 720px) {
+  .app-header { flex-direction: column; align-items: stretch; gap:8px; }
+  .cards-container { grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); }
+  .card { height: 300px; }
+}
